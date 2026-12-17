@@ -1,76 +1,36 @@
 <!doctype html>
-<html lang="ko">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f4ef">
-  <title>강북 청담 · 숙제 스케줄</title>
-  <style>
-    :root{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#252b35;background:#f6f4ef;font-synthesis:none;font-weight:450}
-    *{box-sizing:border-box}body{margin:0;padding:36px 20px 64px}.wrap{max-width:980px;margin:auto}
-    .top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.brand{font-size:14px;font-weight:750;letter-spacing:.08em;color:#66736e}.today{font-size:13px;color:#79817e}
-    h1{font-size:clamp(30px,5vw,48px);line-height:1.1;letter-spacing:-.045em;margin:0 0 10px}.intro{color:#747b79;margin:0 0 30px;font-size:15px}
-    .summary{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:28px}.stat{background:#fff;border:1px solid #e9e7e1;border-radius:20px;padding:19px 22px}.stat-label{font-size:13px;color:#858b88}.stat-value{font-size:26px;font-weight:760;margin-top:6px;letter-spacing:-.03em}.stat-value small{font-size:14px;font-weight:550;color:#7a827f}
-    .week{margin:32px 0}.week-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:13px}.week-head h2{font-size:20px;margin:0;letter-spacing:-.03em}.week-head span{font-size:13px;color:#818784}
-    .calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}.day{min-height:112px;padding:12px 10px;background:#fff;border:1px solid #e9e7e1;border-radius:16px}.day-name{font-size:12px;color:#89908d}.day-date{font-size:16px;font-weight:750;margin-top:5px}.day.has-task{border-color:#b7cabe;background:#f0f5f1}.day.has-task .day-date{color:#456a58}.day-note{font-size:11px;line-height:1.45;color:#617369;margin-top:9px;word-break:keep-all}
-    .task-card{background:#fff;border:1px solid #e9e7e1;border-radius:22px;padding:23px;margin:14px 0}.task-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding-bottom:17px;border-bottom:1px solid #f0efeb}.task-head h3{margin:0;font-size:18px;letter-spacing:-.02em}.task-head p{margin:6px 0 0;color:#858b88;font-size:13px}.badge{white-space:nowrap;border-radius:99px;background:#f4eee2;color:#8a6938;padding:7px 11px;font-size:12px;font-weight:700}.list{list-style:none;margin:9px 0 0;padding:0}.list li{border-bottom:1px solid #f3f2ef}.list li:last-child{border-bottom:0}.check{display:flex;align-items:flex-start;gap:12px;padding:13px 2px;cursor:pointer;line-height:1.55}.check input{appearance:none;flex:none;width:20px;height:20px;border:1.5px solid #c8ceca;border-radius:6px;margin:1px 0 0;background:#fff;cursor:pointer}.check input:checked{background:#527965;border-color:#527965}.check input:checked:after{content:"✓";display:block;color:#fff;font-size:14px;font-weight:800;text-align:center;line-height:18px}.check:has(input:checked) .label{color:#9a9f9c;text-decoration:line-through}.label{font-size:14px}.topic{display:block;color:#7b827f;font-size:13px;margin-top:3px}.footer{font-size:12px;color:#959b97;text-align:center;margin-top:38px}
-    @media(max-width:650px){body{padding:24px 14px 42px}.summary{gap:9px}.stat{padding:15px}.stat-value{font-size:22px}.calendar{grid-template-columns:repeat(4,minmax(0,1fr))}.day{min-height:94px}.task-card{padding:18px}.week-head{align-items:flex-start;flex-direction:column;gap:5px}}
-    @media(max-width:380px){.calendar{grid-template-columns:repeat(3,minmax(0,1fr))}}
-  </style>
-</head>
-<body>
-<main class="wrap">
-  <div class="top"><div class="brand">STUDY PLANNER · GANGBUK</div><div class="today">강북 청담 F1_EC4</div></div>
-  <h1>숙제 스케줄</h1><p class="intro">이번 주 할 일을 확인하고, 끝낸 숙제는 체크해두세요.</p>
-  <section class="summary" aria-label="숙제 현황">
-    <div class="stat"><div class="stat-label">전체 숙제</div><div class="stat-value" id="total">10 <small>개</small></div></div>
-    <div class="stat"><div class="stat-label">완료</div><div class="stat-value"><span id="done">0</span><small> / 10개</small></div></div>
-  </section>
-  <section class="week">
-    <div class="week-head"><h2>12월 둘째 주</h2><span>12/14 – 12/20 · 12/15(화) 마감</span></div>
-    <div class="calendar" aria-label="12월 둘째 주 달력">
-      <div class="day"><div class="day-name">월</div><div class="day-date">12/14</div></div>
-      <div class="day has-task"><div class="day-name">화</div><div class="day-date">12/15</div><div class="day-note">이전 숙제 마감</div></div>
-      <div class="day"><div class="day-name">수</div><div class="day-date">12/16</div></div>
-      <div class="day has-task"><div class="day-name">목</div><div class="day-date">12/17</div><div class="day-note">새 숙제 마감</div></div>
-      <div class="day"><div class="day-name">금</div><div class="day-date">12/18</div></div>
-      <div class="day"><div class="day-name">토</div><div class="day-date">12/19</div></div>
-      <div class="day"><div class="day-name">일</div><div class="day-date">12/20</div></div>
-    </div>
-  </section>
-  <section class="week">
-    <div class="week-head"><h2>12/15(화)까지</h2><span>12/10(목) 안내 · 이전 과제</span></div>
-    <article class="task-card">
-      <div class="task-head"><div><h3>F1_EC4 · Lesson 4–5</h3><p>안내일 12/10(목) · 마감 12/15(화)</p></div><span class="badge">마감일 지남</span></div>
-      <ul class="list">
-        <li><label class="check"><input type="checkbox" data-task="a1"><span class="label">Lesson 5 단어 미리 보기, 34–35쪽 단어를 5번씩 쓰기</span></label></li>
-        <li><label class="check"><input type="checkbox" data-task="a2"><span class="label">Lesson 4 단어 복습</span></label></li>
-        <li><label class="check"><input type="checkbox" data-task="a3"><span class="label">책 26–31쪽 읽기</span></label></li>
-        <li><label class="check"><input type="checkbox" data-task="a4"><span class="label">Workbook 30쪽 Retelling</span></label></li>
-        <li><label class="check"><input type="checkbox" data-task="a5"><span class="label">Brainstorming 33쪽<span class="topic">How would you raise a puppy? What would you do and what would you not do?</span></span></label></li>
-      </ul>
-    </article>
-  </section>
-  <section class="week">
-    <div class="week-head"><h2>12/17(목)까지</h2><span>12/15(화) 안내 · 이번 과제</span></div>
-    <article class="task-card">
-      <div class="task-head"><div><h3>F1_EC4 · Lesson 5–6</h3><p>안내일 12/15(화) · 마감 12/17(목)</p></div><span class="badge">마감 임박</span></div>
-      <ul class="list">
-        <li><label class="check"><input type="checkbox" data-task="b1"><span class="label">Lesson 6 단어 미리 보기, 40–41쪽 단어를 5번씩 쓰기</span></label></li>
-        <li><label class="check"><input type="checkbox" data-task="b2"><span class="label">Lesson 5 단어 복습</span></label></li>
-        <li><label class="check"><input type="checkbox" data-task="b3"><span class="label">책 32–36쪽 읽기</span></label></li>
-        <li><label class="check"><input type="checkbox" data-task="b4"><span class="label">Workbook 36쪽 Retelling</span></label></li>
-        <li><label class="check"><input type="checkbox" data-task="b5"><span class="label">Brainstorming 39쪽<span class="topic">Would you like to work as a detective?</span></span></label></li>
-      </ul>
-    </article>
-  </section>
-  <div class="footer">체크 상태는 이 브라우저에 자동 저장됩니다.</div>
-</main>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="theme-color" content="#f5f4ef"><title>강북 청담 · 숙제 스케줄</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#26312b;background:#f5f4ef}*{box-sizing:border-box}body{margin:0;padding:28px 16px 50px}.wrap{max-width:860px;margin:auto}.eyebrow{color:#64806d;font-size:12px;font-weight:800;letter-spacing:.12em}h1{font-size:clamp(30px,6vw,44px);letter-spacing:-.05em;margin:8px 0}.sub{color:#747d77;font-size:14px;margin:0}.tag{background:#e8eee8;border-radius:99px;padding:8px 12px;font-size:12px;color:#627067;white-space:nowrap}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.panel{background:#fff;border:1px solid #e8e7e1;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 8px 24px #29362908}.month{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.month h2{font-size:18px;margin:0}.muted{font-size:12px;color:#858c88}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.weekday{text-align:center;color:#929894;font-size:11px;padding:4px}.date{font:inherit;text-align:left;min-height:76px;padding:8px;background:#fbfbf9;border:1px solid #eeede8;border-radius:12px;cursor:pointer;color:#303832}.date:hover{border-color:#9db3a3}.date.has{background:#eff5f0;border-color:#d8e5da}.date.selected{background:#527963;color:#fff;border-color:#527963}.date .num{font-weight:760;font-size:14px}.mark{display:block;font-size:10px;margin-top:9px;color:#587963}.selected .mark{color:#eff7f0}.selectTitle{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin:0 0 12px}.selectTitle h2{font-size:19px;margin:0}.card{border:1px solid #e9e8e2;border-radius:16px;padding:15px;margin-top:11px}.cardhead{display:flex;justify-content:space-between;gap:10px}.card h3{font-size:16px;margin:0}.meta,.scores{font-size:12px;color:#818984;margin:5px 0}.pill{font-size:11px;color:#587460;background:#edf3ed;border-radius:99px;padding:6px 9px;height:max-content}.tasks{list-style:none;padding:0;margin:8px 0 0}.tasks li{border-bottom:1px solid #f1f0ec}.tasks li:last-child{border:0}.task{display:flex;gap:10px;align-items:flex-start;padding:10px 2px;cursor:pointer;line-height:1.5;font-size:13px}.task input{appearance:none;flex:none;width:19px;height:19px;margin:1px 0 0;border:1.5px solid #c6cec8;border-radius:6px}.task input:checked{background:#527963;border-color:#527963}.task input:checked:after{content:"✓";color:white;display:block;text-align:center;line-height:17px;font-size:13px}.task input:checked+span{color:#9ba19d;text-decoration:line-through}.topic{display:block;color:#7b827e;font-size:12px;margin-top:3px}.empty{text-align:center;color:#858c88;padding:34px 12px;font-size:14px}.hide{display:none!important}.foot{text-align:center;color:#999f9b;font-size:11px;margin-top:20px}@media(max-width:560px){body{padding:20px 11px}.panel{padding:13px}.date{min-height:66px;padding:6px}.mark{font-size:9px;margin-top:7px}.weekday{font-size:10px}.top{align-items:flex-start}.tag{font-size:11px;padding:7px 9px}.selectTitle{display:block}.selectTitle .muted{display:block;margin-top:4px}}
+</style></head><body><main class="wrap">
+<header class="top"><div><div class="eyebrow">WEEKLY HOMEWORK</div><h1>숙제 스케줄</h1><p class="sub">달력에서 날짜를 선택하면 그날 마감인 숙제가 표시됩니다.</p></div><div class="tag">강북 청담 · F1_EC4</div></header>
+<section class="panel"><div class="month"><h2>12월 둘째 주</h2><span class="muted">날짜를 눌러 숙제 보기</span></div><div class="calendar" id="calendar">
+<div class="weekday">월</div><div class="weekday">화</div><div class="weekday">수</div><div class="weekday">목</div><div class="weekday">금</div><div class="weekday">토</div><div class="weekday">일</div>
+<button class="date" data-day="14"><span class="num">14</span></button><button class="date has" data-day="15"><span class="num">15</span><span class="mark">숙제 5개</span></button><button class="date" data-day="16"><span class="num">16</span></button><button class="date has" data-day="17"><span class="num">17</span><span class="mark">숙제 5개</span></button><button class="date" data-day="18"><span class="num">18</span></button><button class="date" data-day="19"><span class="num">19</span></button><button class="date" data-day="20"><span class="num">20</span></button>
+</div></section>
+<section class="panel" aria-live="polite"><div class="selectTitle"><h2 id="title">12월 17일 (목) 마감 숙제</h2><span id="hint" class="muted"></span></div>
+<article class="card hide" data-due="15"><div class="cardhead"><div><h3>F1_EC4 · Lesson 4–5</h3><p class="meta">12/10(목) 안내 · 12/15(화)까지</p></div><span class="pill">5개</span></div><p class="scores">Vocab 13/20 · Class Quiz 10/12 · Reading 3/7 · Listening 3.5/9 · Vocab HW O · Workbook HW B</p><ul class="tasks">
+<li><label class="task"><input type="checkbox" data-id="a1"><span>Lesson 5 단어 미리 보기, 34–35쪽 단어를 5번씩 쓰기</span></label></li>
+<li><label class="task"><input type="checkbox" data-id="a2"><span>Lesson 4 단어 복습</span></label></li>
+<li><label class="task"><input type="checkbox" data-id="a3"><span>책 26–31쪽 읽기</span></label></li>
+<li><label class="task"><input type="checkbox" data-id="a4"><span>Workbook 30쪽 Retelling</span></label></li>
+<li><label class="task"><input type="checkbox" data-id="a5"><span>Brainstorming 33쪽<span class="topic">How would you raise a puppy? What would you do and what would you not do?</span></span></label></li>
+</ul></article>
+<article class="card" data-due="17"><div class="cardhead"><div><h3>F1_EC4 · Lesson 5–6</h3><p class="meta">12/15(화) 안내 · 12/17(목)까지</p></div><span class="pill">5개</span></div><p class="scores">Vocab 10/20 · Class Quiz 7/12 · Reading 3/7 · Listening 1/9 · Vocab HW O · Workbook HW A</p><ul class="tasks">
+<li><label class="task"><input type="checkbox" data-id="b1"><span>Lesson 6 단어 미리 보기, 40–41쪽 단어를 5번씩 쓰기</span></label></li>
+<li><label class="task"><input type="checkbox" data-id="b2"><span>Lesson 5 단어 복습</span></label></li>
+<li><label class="task"><input type="checkbox" data-id="b3"><span>책 32–36쪽 읽기</span></label></li>
+<li><label class="task"><input type="checkbox" data-id="b4"><span>Workbook 36쪽 Retelling</span></label></li>
+<li><label class="task"><input type="checkbox" data-id="b5"><span>Brainstorming 39쪽<span class="topic">Would you like to work as a detective?</span></span></label></li>
+</ul></article><div id="empty" class="empty hide">이 날짜에 마감인 숙제가 없어요.</div>
+</section><footer class="foot">체크 상태는 이 브라우저에 저장됩니다.</footer></main>
 <script>
-  const boxes=[...document.querySelectorAll('input[data-task]')];
-  boxes.forEach(box=>{box.checked=localStorage.getItem('gb-homework-'+box.dataset.task)==='1';box.addEventListener('change',()=>{localStorage.setItem('gb-homework-'+box.dataset.task,box.checked?'1':'0');updateCount()})});
-  function updateCount(){const done=boxes.filter(box=>box.checked).length;document.getElementById('done').textContent=done;document.querySelector('.summary .stat:last-child small').textContent=` / ${boxes.length}개`;document.getElementById('total').innerHTML=`${boxes.length} <small>개</small>`}
-  updateCount();
-</script>
-</body>
-</html>
+const buttons=[...document.querySelectorAll(".date")],cards=[...document.querySelectorAll(".card")],days={14:"월",15:"화",16:"수",17:"목",18:"금",19:"토",20:"일"};
+function choose(day){buttons.forEach(b=>{const on=Number(b.dataset.day)===day;b.classList.toggle("selected",on);b.setAttribute("aria-pressed",String(on))});let count=0;cards.forEach(c=>{const show=Number(c.dataset.due)===day;c.classList.toggle("hide",!show);if(show)count++});document.getElementById("title").textContent="12월 "+day+"일 ("+days[day]+") 마감 숙제";document.getElementById("hint").textContent=count?count+"개 숙제 묶음을 표시 중":"";document.getElementById("empty").classList.toggle("hide",count>0)}
+buttons.forEach(b=>b.addEventListener("click",()=>choose(Number(b.dataset.day))));
+document.querySelectorAll("input[data-id]").forEach(x=>{x.checked=localStorage.getItem("gb-homework-"+x.dataset.id)==="1";x.addEventListener("change",()=>localStorage.setItem("gb-homework-"+x.dataset.id,x.checked?"1":"0"))});
+choose(17);
+</script></body></html>
